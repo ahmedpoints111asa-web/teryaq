@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#071014">
+  <meta name="theme-color" content="#e7edf1">
   <meta name="description" content="ترياق — رادار تجريبي لمخزون الأمصال واللقاحات الحرجة وتأكيد التوفر قبل التحرك.">
   <title>ترياق | رادار مخزون الطوارئ الحي</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%232dd4bf' d='M32 4C32 4 12 27 12 41a20 20 0 0 0 40 0C52 27 32 4 32 4Z'/%3E%3Cpath fill='none' stroke='%23071014' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' d='M18 40h9l4-9 6 15 4-6h5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="igloo-mode">
   <svg class="svg-sprite" aria-hidden="true">
     <symbol id="i-logo" viewBox="0 0 64 64"><path d="M32 4C32 4 12 27 12 41a20 20 0 0 0 40 0C52 27 32 4 32 4Z"/><path class="logo-pulse" d="M18 40h9l4-9 6 15 4-6h5"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
@@ -75,6 +75,8 @@
     </div>
   </header>
 
+
+  <div class="chapter-rail" aria-hidden="true"><span id="chapterName">01 · القلب</span><i><b id="chapterProgressFill"></b></i><span id="chapterPercent">00%</span></div>
   <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="drawer-head">
       <span class="brand"><span class="brand-mark"><svg><use href="#i-logo"/></svg></span><span class="brand-text"><strong>ترياق</strong><small>رادار مخزون الطوارئ</small></span></span>
@@ -82,6 +84,7 @@
     </div>
     <nav aria-label="قائمة الهاتف">
       <a href="#emergency"><svg><use href="#i-activity"/></svg>وضع الطوارئ</a>
+      <a href="#radar"><svg><use href="#i-radar"/></svg>الرادار</a>
       <a href="#facilities"><svg><use href="#i-hospital"/></svg>المنشآت والمخزون</a>
       <a href="#dashboard"><svg><use href="#i-grid"/></svg>لوحة المنشأة</a>
       <a href="#alerts"><svg><use href="#i-bell"/></svg>التنبيهات والتذكيرات</a>
@@ -95,25 +98,99 @@
   <div class="scrim" id="scrim" hidden></div>
 
   <main id="main">
-    <section class="safety-strip" aria-label="تنبيه سلامة">
-      <div class="container safety-inner">
+    <section class="hero ice-hero" id="top" data-chapter="01 · القلب" aria-label="مشهد قبة مخزون ترياق">
+      <canvas id="iceCanvas" aria-hidden="true"></canvas>
+      <div class="ice-fallback" aria-hidden="true"><span class="fallback-dome"></span><span class="fallback-core"></span></div>
+      <div class="ice-vignette" aria-hidden="true"></div>
+
+      <div class="safety-strip" aria-label="تنبيه سلامة">
         <span class="safety-icon"><svg><use href="#i-alert"/></svg></span>
-        <p><strong>تنبيه سلامة:</strong> هذه نسخة Demo ببيانات تجريبية. في الطوارئ الحقيقية اتصل بالإسعاف أو الخط الساخن فورًا ولا تعتمد على بيانات العرض.</p>
+        <p><strong>Demo — بيانات تجريبية.</strong> في طارئ حقيقي اتصل بالإسعاف فورًا ولا تعتمد على العرض.</p>
         <a href="tel:123" class="safety-call"><svg><use href="#i-phone"/></svg> الإسعاف 123</a>
+      </div>
+
+      <div class="hud-note hud-note-left" aria-hidden="true">
+        <span>TERYAQ / STOCK CORE</span>
+        <small>confirmed inventory · illustrative scene</small>
+      </div>
+      <div class="hud-note hud-note-right" aria-hidden="true">
+        <span id="sceneChapterLabel">CHAPTER 01 — THE CORE</span>
+        <small>scroll to open the dome</small>
+      </div>
+
+      <div class="leader-label leader-core" aria-hidden="true"><i></i><span>قلب المخزون</span><small id="sceneCoreStatus">نبض التوفر التجريبي</small></div>
+      <div class="leader-label leader-stock" aria-hidden="true"><i></i><span id="sceneStockLabel">618 جرعة Demo</span><small>آخر تأكيد قبل التحرك</small></div>
+      <div class="leader-label leader-network" aria-hidden="true"><i></i><span>12 منشأة</span><small>شبكة عرض توضيحية</small></div>
+
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> مخزون مؤكد · قبل ما تتحرك</span>
+        <h1>الجرعة موجودة؟<br><span>اعرف قبل ما تروح.</span></h1>
+        <p>رادار هادئ للأمصال واللقاحات الحرجة: الكمية، آخر تأكيد، الصلاحية، وأسرع مكان مؤكد — قبل أول خطوة.</p>
+        <div class="hero-actions">
+          <a class="btn btn-emergency" href="#emergency"><svg><use href="#i-activity"/></svg> ابدأ وضع الطوارئ</a>
+          <a class="btn btn-ghost" href="#radar">استكشف الرادار <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+
+      <dl class="hero-stats" id="heroStats"></dl>
+
+      <nav class="scene-controls" aria-label="فصول المشهد">
+        <a href="#top" class="active">القلب</a>
+        <a href="#emergency">الطوارئ</a>
+        <a href="#radar">الرادار</a>
+        <a href="#facilities">المخزون</a>
+        <a href="#dashboard">اللوحة</a>
+      </nav>
+      <a class="scroll-cue" href="#emergency" aria-label="مرر إلى وضع الطوارئ"><span>مرّر</span><i></i></a>
+    </section>
+
+    <section class="section chapter emergency-section" id="emergency" data-chapter="02 · الطوارئ">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow danger"><svg><use href="#i-activity"/></svg> وضع الطوارئ</span>
+            <h2>أسرع جرعة مؤكدة، في خطوتين</h2>
+            <p>اختر الحالة والمدينة. الترشيح يوازن زمن الوصول وحداثة التأكيد والمخزون وموثوقية المنشأة.</p>
+          </div>
+          <div class="emergency-call-card">
+            <span>حالة حقيقية خطيرة؟</span>
+            <a href="tel:123"><svg><use href="#i-phone"/></svg> اتصل بالإسعاف 123</a>
+          </div>
+        </div>
+        <div class="emergency-shell">
+          <div class="emergency-form">
+            <fieldset>
+              <legend>١ · ما الحالة؟</legend>
+              <div class="case-grid" id="caseGrid"></div>
+            </fieldset>
+            <div class="form-row">
+              <label>٢ · المدينة
+                <select id="emergencyCity"></select>
+              </label>
+              <label>أقصى زمن وصول
+                <select id="emergencyMaxTime">
+                  <option value="999">بدون حد</option>
+                  <option value="20">حتى 20 دقيقة</option>
+                  <option value="35" selected>حتى 35 دقيقة</option>
+                  <option value="60">حتى 60 دقيقة</option>
+                </select>
+              </label>
+            </div>
+            <button class="btn btn-emergency btn-wide" id="findEmergencyBtn"><svg><use href="#i-radar"/></svg> رشّح أسرع مكان مؤكد</button>
+            <p class="micro-note">الترشيح تجريبي داخل بيانات العرض. لا يؤجل الاتصال بالطوارئ أو التوجه لأقرب مستشفى في حالة حقيقية.</p>
+          </div>
+          <div class="emergency-result" id="emergencyResult" aria-live="polite"></div>
+        </div>
       </div>
     </section>
 
-    <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow"><span class="live-dot"></span> مخزون مؤكد · قبل ما تتحرك</span>
-          <h1>الجرعة موجودة؟<br><span>اعرف قبل ما تروح.</span></h1>
-          <p>ترياق يربط المستشفيات ومراكز السموم والصيدليات في رادار واحد للأمصال واللقاحات الحرجة: مخزون فعلي، آخر تأكيد، صلاحية، وأسرع مكان مؤكد — مع حجز جرعة تجريبي قبل الوصول.</p>
-          <div class="hero-actions">
-            <a class="btn btn-emergency" href="#emergency"><svg><use href="#i-activity"/></svg> ابدأ وضع الطوارئ</a>
-            <a class="btn btn-ghost" href="#facilities">استكشف الرادار <svg><use href="#i-arrow"/></svg></a>
-          </div>
-          <dl class="hero-stats" id="heroStats"></dl>
+    <section class="section chapter radar-section" id="radar" data-chapter="03 · الرادار">
+      <div class="container radar-layout">
+        <div class="radar-copy">
+          <span class="chapter-kicker">03 · الرادار</span>
+          <h2>نقاط صغيرة.<br>قرار أسرع.</h2>
+          <p>كل نقطة منشأة تجريبية، ولونها يلخّص حالة الجرعة المختارة وحداثة تأكيدها. اضغط النقطة لفتح التفاصيل والحجز التجريبي.</p>
+          <a class="btn btn-dark" href="#facilities">تصفح المخزون <svg><use href="#i-arrow"/></svg></a>
         </div>
         <div class="radar-card" aria-label="خريطة رادار توضيحية تفاعلية">
           <div class="radar-head">
@@ -161,47 +238,7 @@
       </div>
     </section>
 
-    <section class="section emergency-section" id="emergency">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow danger"><svg><use href="#i-activity"/></svg> وضع الطوارئ</span>
-            <h2>أسرع جرعة مؤكدة، في خطوتين</h2>
-            <p>اختر الحالة والمدينة. الترشيح يوازن زمن الوصول وحداثة التأكيد والمخزون وموثوقية المنشأة.</p>
-          </div>
-          <div class="emergency-call-card">
-            <span>حالة حقيقية خطيرة؟</span>
-            <a href="tel:123"><svg><use href="#i-phone"/></svg> اتصل بالإسعاف 123</a>
-          </div>
-        </div>
-        <div class="emergency-shell">
-          <div class="emergency-form">
-            <fieldset>
-              <legend>١ · ما الحالة؟</legend>
-              <div class="case-grid" id="caseGrid"></div>
-            </fieldset>
-            <div class="form-row">
-              <label>٢ · المدينة
-                <select id="emergencyCity"></select>
-              </label>
-              <label>أقصى زمن وصول
-                <select id="emergencyMaxTime">
-                  <option value="999">بدون حد</option>
-                  <option value="20">حتى 20 دقيقة</option>
-                  <option value="35" selected>حتى 35 دقيقة</option>
-                  <option value="60">حتى 60 دقيقة</option>
-                </select>
-              </label>
-            </div>
-            <button class="btn btn-emergency btn-wide" id="findEmergencyBtn"><svg><use href="#i-radar"/></svg> رشّح أسرع مكان مؤكد</button>
-            <p class="micro-note">الترشيح تجريبي داخل بيانات العرض. لا يؤجل الاتصال بالطوارئ أو التوجه لأقرب مستشفى في حالة حقيقية.</p>
-          </div>
-          <div class="emergency-result" id="emergencyResult" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="facilities">
+    <section class="section chapter" id="facilities" data-chapter="04 · المخزون">
       <div class="container">
         <div class="section-head">
           <div>
@@ -256,7 +293,7 @@
       </div>
     </section>
 
-    <section class="section dashboard-section" id="dashboard">
+    <section class="section chapter dashboard-section" id="dashboard" data-chapter="05 · اللوحة">
       <div class="container">
         <div class="section-head">
           <div>
@@ -302,7 +339,7 @@
       </div>
     </section>
 
-    <section class="section" id="alerts">
+    <section class="section chapter" id="alerts" data-chapter="06 · المتابعة">
       <div class="container">
         <div class="section-head">
           <div>
@@ -332,7 +369,7 @@
       </div>
     </section>
 
-    <section class="section coverage-section" id="coverage">
+    <section class="section chapter coverage-section" id="coverage" data-chapter="07 · التغطية">
       <div class="container">
         <div class="section-head">
           <div>

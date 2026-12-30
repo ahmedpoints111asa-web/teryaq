@@ -59,3 +59,7 @@ curl http://localhost:4173/api/health
 - API: `/api/countries` و`/api/facilities` و`/api/nearest` و`/api/types` و`/api/regions` و`/api/sources` و`/api/reports`.
 - بلاغات النقص: POST/GET مع حد 10 بلاغات/ساعة لكل IP، حالة ثقة ومراجعة، وتخزين مؤقت يضيع عند إعادة تشغيل Render.
 - Demo القديم منفصل وموسوم بوضوح؛ أرقامه ليست مخزونًا حقيقيًا.
+
+
+## التموضع الجديد
+ترياق ليس دليل أماكن: رادار نقص وتأكيد وإنقاذ. بلاغات نقص/نفاد/توفر بوقت وحداثة وثقة، تأكيد مجتمعي بلا تكرار، تنبيهات محلية، بوابة منشأة برمز Demo (`TERYAQ-DEMO`)، طلب نقل جرعة، بطاقة طوارئ أوفلاين، ومؤشر نقص بالمنطقة من البلاغات فقط. واجهات API: `/api/reports` و`/api/reports/:id/confirm` و`/api/facility-portal` و`/api/risk` و`/api/transfer`.

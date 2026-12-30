@@ -359,10 +359,10 @@
     const sceneFresh = sceneAvailable.length ? Math.min(...sceneAvailable.map(f=>f.confirmedMins)) : null;
     const stockLabelEl = $('#sceneStockLabel');
     const coreStatusEl = $('#sceneCoreStatus');
-    if(stockLabelEl) stockLabelEl.textContent = `${sceneQty} جرعة ${PRODUCTS[sceneProduct].label} · Demo`;
+    if(stockLabelEl) stockLabelEl.textContent = 'إشارة حية';
     if(coreStatusEl) coreStatusEl.textContent = sceneAvailable.length
-      ? `${sceneAvailable.length} منشأة متاحة · أحدث تأكيد ${freshnessLabel(sceneFresh)}`
-      : 'لا توجد جرعة متاحة في العرض';
+      ? 'نقص · تأكيد · نقل'
+      : 'نقص · تأكيد · نقل';
     window.__teryaqSceneState = {available:sceneAvailable.length, qty:sceneQty, fresh:sceneFresh, product:sceneProduct};
     const fresh15 = facilities.filter(f=>f.confirmedMins<=15).length;
     const availableSnake = facilities.filter(f=>f.open&&f.inventory.snake.qty>0).length;

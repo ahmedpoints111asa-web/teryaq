@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e7edf1">
-  <meta name="description" content="ترياق — رادار تجريبي لمخزون الأمصال واللقاحات الحرجة وتأكيد التوفر قبل التحرك.">
-  <title>ترياق | رادار مخزون الطوارئ الحي</title>
+  <meta name="description" content="ترياق — رادار نقص وتأكيد للأمصال الحرجة. اعرف قبل ما تتحرك.">
+  <title>ترياق — اعرف قبل ما تتحرك</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%232dd4bf' d='M32 4C32 4 12 27 12 41a20 20 0 0 0 40 0C52 27 32 4 32 4Z'/%3E%3Cpath fill='none' stroke='%23071014' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' d='M18 40h9l4-9 6 15 4-6h5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="vendor/leaflet.css">
@@ -50,7 +50,7 @@
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
       <a class="brand" href="#top" aria-label="ترياق — الرئيسية">
         <span class="brand-mark"><svg><use href="#i-logo"/></svg></span>
-        <span class="brand-text"><strong>ترياق</strong><small>رادار مخزون الطوارئ</small></span>
+        <span class="brand-text"><strong>ترياق</strong><small>رادار النقص والتأكيد</small></span>
       </a>
       <nav class="main-nav" aria-label="التنقل الرئيسي">
         <a href="#emergency">وضع الطوارئ</a>
@@ -80,7 +80,7 @@
   <div class="chapter-rail" aria-hidden="true"><span id="chapterName">01 · القلب</span><i><b id="chapterProgressFill"></b></i><span id="chapterPercent">00%</span></div>
   <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="drawer-head">
-      <span class="brand"><span class="brand-mark"><svg><use href="#i-logo"/></svg></span><span class="brand-text"><strong>ترياق</strong><small>رادار مخزون الطوارئ</small></span></span>
+      <span class="brand"><span class="brand-mark"><svg><use href="#i-logo"/></svg></span><span class="brand-text"><strong>ترياق</strong><small>رادار النقص والتأكيد</small></span></span>
       <button class="icon-btn" id="closeDrawerBtn" aria-label="إغلاق القائمة"><svg><use href="#i-x"/></svg></button>
     </div>
     <nav aria-label="قائمة الهاتف">
@@ -106,30 +106,30 @@
 
       <div class="safety-strip" aria-label="تنبيه سلامة">
         <span class="safety-icon"><svg><use href="#i-alert"/></svg></span>
-        <p><strong>بيانات حقيقية المصدر + Demo منفصل.</strong> لا مخزون لحظي مؤكد؛ اتصل بالإسعاف فورًا في الطارئ.</p>
+        <p><strong>في طارئ؟ الإسعاف أولًا.</strong> ترياق يرصد البلاغات، لا يضمن المخزون.</p>
         <a href="tel:123" class="safety-call"><svg><use href="#i-phone"/></svg> الإسعاف 123</a>
       </div>
 
       <div class="hud-note hud-note-left" aria-hidden="true">
-        <span>TERYAQ / STOCK CORE</span>
-        <small>confirmed inventory · illustrative scene</small>
+        <span>TERYAQ / SIGNAL</span>
+        <small>shortage · confirmation · rescue</small>
       </div>
       <div class="hud-note hud-note-right" aria-hidden="true">
         <span id="sceneChapterLabel">CHAPTER 01 — THE CORE</span>
-        <small>scroll to open the dome</small>
+        <small>scroll</small>
       </div>
 
-      <div class="leader-label leader-core" aria-hidden="true"><i></i><span>قلب المخزون</span><small id="sceneCoreStatus">نبض التوفر التجريبي</small></div>
-      <div class="leader-label leader-stock" aria-hidden="true"><i></i><span id="sceneStockLabel">618 جرعة Demo</span><small>آخر تأكيد قبل التحرك</small></div>
-      <div class="leader-label leader-network" aria-hidden="true"><i></i><span>12 منشأة</span><small>شبكة عرض توضيحية</small></div>
+      <div class="leader-label leader-core" aria-hidden="true"><i></i><span>قلب الإشارة</span><small id="sceneCoreStatus">نقص · تأكيد · نقل</small></div>
+      <div class="leader-label leader-stock" aria-hidden="true"><i></i><span id="sceneStockLabel">إشارة حية</span><small>حداثة وثقة لكل بلاغ</small></div>
+      <div class="leader-label leader-network" aria-hidden="true"><i></i><span>شبكة إنقاذ</span><small>أقرب بديل عند النفاد</small></div>
 
       <div class="hero-copy">
-        <span class="eyebrow"><span class="live-dot"></span> مصدر موثق · قبل ما تتحرك</span>
-        <h1>الجرعة موجودة؟<br><span>اعرف قبل ما تروح.</span></h1>
-        <p>رادار للأمصال في مصر والسعودية وآسيا وأفريقيا: منشآت مدرجة بمصدر، أقرب مكان على خريطة حقيقية، وبلاغات نقص — دون يقين زائف بالمخزون.</p>
+        <span class="eyebrow"><span class="live-dot"></span> رادار نقص وتأكيد</span>
+        <h1>مش دليل أماكن.<br><span>رادار إنقاذ.</span></h1>
+        <p>نرصد النقص لحظة بلاغه، نؤكده بالمجتمع، ونوصلك لأقرب بديل — بمصدر ووقت ودرجة ثقة.</p>
         <div class="hero-actions">
-          <a class="btn btn-emergency" href="#realFinder"><svg><use href="#i-activity"/></svg> اعثر على أقرب مصل</a>
-          <a class="btn btn-ghost" href="#realMap">افتح الخريطة الحقيقية <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-emergency" href="#realFinder"><svg><use href="#i-activity"/></svg> افتح الرادار</a>
+          <a class="btn btn-ghost" href="#realMap">الخريطة <svg><use href="#i-arrow"/></svg></a>
         </div>
       </div>
 
@@ -149,9 +149,9 @@
       <div class="container real-container">
         <div class="real-head">
           <div class="real-head-copy">
-            <span class="real-kicker"><i></i> بيانات حقيقية المصدر</span>
-            <h2>أقرب مكان مدرج للمصل</h2>
-            <p>مصر <bdi>27</bdi> محافظة، السعودية <bdi>13</bdi> منطقة، وكل دول آسيا وأفريقيا. «مدرج / مسجّل» لا يعني كمية مؤكدة الآن — اتصل قبل التحرك، وفي الطارئ اتصل بالإسعاف فورًا.</p>
+            <span class="real-kicker"><i></i> الإشارة الآن</span>
+            <h2>أين النقص؟<br>وأين البديل؟</h2>
+            <p>مصر والسعودية وآسيا وأفريقيا على خريطة واحدة. كل إشارة بوقتها وثقتها — و«مدرج» لا يعني «موجود الآن».</p>
           </div>
           <div class="real-emergency" aria-label="أرقام طوارئ">
             <span>طوارئ</span>
@@ -160,11 +160,19 @@
           </div>
         </div>
 
+        <div class="diff-strip" aria-label="فرق ترياق عن الدليل العادي">
+          <div class="diff-lead"><span>الفرق</span><strong>الدليل يقول أين كان المصل.<br>ترياق يقول ما حدث الآن.</strong></div>
+          <div class="diff-item"><b>01</b><strong>نقص حي</strong><p>بلاغ بوقت وحداثة تضعف.</p></div>
+          <div class="diff-item"><b>02</b><strong>تأكيد مجتمعي</strong><p>«أكدت بنفسي» ترفع الثقة.</p></div>
+          <div class="diff-item"><b>03</b><strong>بديل فوري</strong><p>نقل جرعة لأقرب منشأة.</p></div>
+          <div class="diff-item"><b>04</b><strong>بطاقة أوفلاين</strong><p>أقرب ثلاث وأرقام الطوارئ.</p></div>
+        </div>
+
         <div class="real-shell">
           <form class="real-form" id="realForm" aria-label="فلاتر البحث عن المصل">
             <div class="real-form-head">
-              <strong>ابحث عن المصل</strong>
-              <small>اختر الدولة والنوع، أو حدّد موقعك.</small>
+              <strong>حدّد الإشارة</strong>
+              <small>دولة، منطقة، نوع. أو موقعك.</small>
             </div>
             <div class="real-field-row">
               <label class="real-field"><span>القارة</span><select id="realContinent"><option value="all">آسيا وأفريقيا</option><option value="أفريقيا">أفريقيا</option><option value="آسيا">آسيا</option></select></label>
@@ -172,9 +180,9 @@
             </div>
             <label class="real-field"><span>المحافظة / المنطقة</span><select id="realRegion"><option value="all">الكل</option></select></label>
             <label class="real-field"><span>نوع المصل</span><select id="realType"></select></label>
-            <label class="real-field"><span>مدينة / عنوان / مستشفى</span><input id="realQuery" type="search" placeholder="مثال: الرياض، المنصورة، معهد ناصر"></label>
+            <label class="real-field"><span>بحث سريع</span><input id="realQuery" type="search" placeholder="الرياض، المنصورة، معهد ناصر…"></label>
             <div class="real-actions">
-              <button class="real-btn real-btn-locate" type="button" id="locateBtn">حدّد موقعي والأقرب</button>
+              <button class="real-btn real-btn-locate" type="button" id="locateBtn">موقعي — الأقرب</button>
               <button class="real-btn real-btn-search" type="submit">ابحث</button>
               <button class="real-btn real-btn-quiet" type="button" id="voiceBtn">بحث صوتي</button>
             </div>
@@ -184,7 +192,7 @@
 
           <div class="map-column">
             <div class="map-toolbar">
-              <div><strong>خريطة المنشآت</strong><small>اضغط على الخريطة لتحديد نقطة والبحث حولها</small></div>
+              <div><strong>خريطة الإشارة</strong><small>أحمر نفاد · كهرماني نقص · أخضر توفر مبلغ عنه</small></div>
               <span class="map-live"><i></i> OpenStreetMap</span>
             </div>
             <div class="map-wrap">
@@ -194,29 +202,78 @@
           </div>
         </div>
 
+        <div class="radar-console" id="radarConsole">
+          <div class="radar-head">
+            <div><span class="real-kicker"><i></i> غرفة الإشارة</span><h3>النقص، التأكيد، البديل.</h3></div>
+            <button class="real-chip" id="refreshRadar" type="button">تحديث الرادار</button>
+          </div>
+          <div class="alert-banner" id="alertBanner" hidden></div>
+          <div class="radar-grid">
+            <article class="radar-card radar-feed-card">
+              <header><span>رادار حي</span><strong>آخر الإشارات</strong></header>
+              <div id="radarFeed" class="radar-feed"></div>
+            </article>
+            <article class="radar-card">
+              <header><span>مؤشر نقص</span><strong>حسب المنطقة</strong></header>
+              <p class="radar-note">من البلاغات وحداثتها فقط. ليس قياس مخزون.</p>
+              <div id="riskList" class="risk-list"></div>
+            </article>
+            <article class="radar-card">
+              <header><span>تنبيهات ذكية</span><strong>اشترك في إشارة</strong></header>
+              <p class="radar-note">يُحفظ محليًا. ينبهك داخل الموقع عند نقص أو توفر مطابق.</p>
+              <button class="real-btn real-btn-locate radar-wide" id="subscribeAlert" type="button">اشترك بالاختيار الحالي</button>
+              <div id="alertSubs" class="alert-subs"></div>
+              <div id="alertInbox" class="alert-inbox"></div>
+            </article>
+            <article class="radar-card">
+              <header><span>بوابة منشأة · Demo</span><strong>حدّث حالتك</strong></header>
+              <label class="real-field"><span>المنشأة</span><select id="portalFacility"></select></label>
+              <label class="real-field"><span>الحالة</span><select id="portalKind"><option value="available">متوفر</option><option value="low">نقص</option><option value="out">نافد</option><option value="expiry">قرب انتهاء</option></select></label>
+              <label class="real-field"><span>رمز المنشأة التجريبي</span><input id="portalCode" value="TERYAQ-DEMO" dir="ltr"></label>
+              <button class="real-btn real-btn-search radar-wide" id="portalSubmit" type="button">انشر التحديث</button>
+              <p class="radar-note" id="portalStatus">رمز عرض فقط — ليس اعتمادًا رسميًا.</p>
+            </article>
+            <article class="radar-card">
+              <header><span>طلب نقل جرعة</span><strong>من النقص إلى البديل</strong></header>
+              <label class="real-field"><span>المنشأة الناقصة</span><select id="transferFrom"></select></label>
+              <button class="real-btn real-btn-locate radar-wide" id="transferBtn" type="button">ابحث عن بديل</button>
+              <div id="transferResult" class="transfer-result"><p class="radar-note">نفضّل توفرًا مبلغًا عنه حديثًا، ثم الأقرب المدرج.</p></div>
+            </article>
+            <article class="radar-card offline-card">
+              <header><span>بطاقة طوارئ</span><strong>تعمل أوفلاين</strong></header>
+              <div id="offlineCard" class="offline-preview"></div>
+              <div class="offline-actions">
+                <button class="real-chip" id="saveOffline" type="button">حفظ</button>
+                <button class="real-chip" id="printOffline" type="button">طباعة</button>
+                <button class="real-chip" id="shareOffline" type="button">مشاركة</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
         <div class="real-results-head">
-          <h3>النتائج</h3>
-          <p>مرتبة حسب اختيارك أو قربها من موقعك. الحالة والمصدر ظاهرين في كل بطاقة.</p>
+          <h3>المنشآت</h3>
+          <p>الحالة أولًا. ثم المسافة والمصدر.</p>
         </div>
         <div class="real-results" id="realResults" aria-live="polite"></div>
 
-        <div class="types-head"><div><h3>أنواع الأمصال والجرعات الحرجة</h3><p>تصنيف واضح بين المصل المضاد للسم ومضاد السم واللقاح والغلوبيولين المناعي.</p></div><input id="typeSearch" type="search" placeholder="ابحث في الأنواع…" aria-label="بحث في أنواع الأمصال"></div>
+        <div class="types-head"><div><h3>الأنواع الحرجة</h3><p>مصل، مضاد سم، لقاح، غلوبيولين — بلا خلط.</p></div><input id="typeSearch" type="search" placeholder="ابحث في الأنواع…" aria-label="بحث في أنواع الأمصال"></div>
         <div class="type-grid" id="typeGrid"></div>
 
         <div class="report-shell" id="shortage">
-          <div class="report-copy"><h3>بلاغ نقص / نفاد / قرب انتهاء</h3><p>البلاغ يظهر فورًا كتنبيه غير مؤكد ما لم ترفق مصدرًا. لا يتحول إلى حقيقة مخزون بلا مراجعة.</p></div>
+          <div class="report-copy"><h3>أرسل إشارة</h3><p>نقص، نفاد، قرب انتهاء — أو توفر رأيته بنفسك. تظهر فورًا بثقتها ووقتها.</p></div>
           <form id="shortageForm">
             <label class="real-field"><span>المستشفى</span><input id="reportFacility" required placeholder="اسم المستشفى"></label>
-            <label class="real-field"><span>الحالة</span><select id="reportKind"><option value="out">نافد</option><option value="low">نقص</option><option value="expiry">قرب انتهاء</option></select></label>
+            <label class="real-field"><span>الحالة</span><select id="reportKind"><option value="out">نافد</option><option value="low">نقص</option><option value="expiry">قرب انتهاء</option><option value="available">توفر مؤكد بنفسي</option></select></label>
             <label class="real-field"><span>نوع المصل</span><select id="reportRealType"></select></label>
             <label class="real-field"><span>رابط مصدر (اختياري)</span><input id="reportSource" type="url" dir="ltr" placeholder="https://…"></label>
             <label class="real-field"><span>ملاحظة</span><input id="reportRealNote" placeholder="ملاحظة قصيرة"></label>
-            <button class="real-btn real-btn-report" type="submit">أرسل البلاغ</button>
+            <button class="real-btn real-btn-report" type="submit">أرسل الإشارة</button>
           </form>
           <div id="shortageList"></div>
         </div>
 
-        <div class="sources-box"><h3>المصادر والحدود</h3><p>لا يوجد مصدر عام لحظي شامل لمخزون كل منشأة في آسيا وأفريقيا. نعرض الإدراج الرسمي أو التسجيل أو غياب البيانات كما هو.</p><ul id="sourcesList"></ul></div>
+        <div class="sources-box"><h3>المصادر</h3><p>لا مصدر عام يغطي مخزون كل منشأة لحظيًا. نعرض ما نعرفه — ونسمي ما لا نعرفه.</p><ul id="sourcesList"></ul></div>
       </div>
     </section>
     <section class="section chapter emergency-section" id="emergency" data-chapter="02 · الطوارئ">

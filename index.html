@@ -8,6 +8,7 @@
   <title>ترياق | رادار مخزون الطوارئ الحي</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%232dd4bf' d='M32 4C32 4 12 27 12 41a20 20 0 0 0 40 0C52 27 32 4 32 4Z'/%3E%3Cpath fill='none' stroke='%23071014' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' d='M18 40h9l4-9 6 15 4-6h5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="vendor/leaflet.css">
 </head>
 <body class="igloo-mode">
   <svg class="svg-sprite" aria-hidden="true">
@@ -105,7 +106,7 @@
 
       <div class="safety-strip" aria-label="تنبيه سلامة">
         <span class="safety-icon"><svg><use href="#i-alert"/></svg></span>
-        <p><strong>Demo — بيانات تجريبية.</strong> في طارئ حقيقي اتصل بالإسعاف فورًا ولا تعتمد على العرض.</p>
+        <p><strong>بيانات حقيقية المصدر + Demo منفصل.</strong> لا مخزون لحظي مؤكد؛ اتصل بالإسعاف فورًا في الطارئ.</p>
         <a href="tel:123" class="safety-call"><svg><use href="#i-phone"/></svg> الإسعاف 123</a>
       </div>
 
@@ -123,12 +124,12 @@
       <div class="leader-label leader-network" aria-hidden="true"><i></i><span>12 منشأة</span><small>شبكة عرض توضيحية</small></div>
 
       <div class="hero-copy">
-        <span class="eyebrow"><span class="live-dot"></span> مخزون مؤكد · قبل ما تتحرك</span>
+        <span class="eyebrow"><span class="live-dot"></span> مصدر موثق · قبل ما تتحرك</span>
         <h1>الجرعة موجودة؟<br><span>اعرف قبل ما تروح.</span></h1>
-        <p>رادار هادئ للأمصال واللقاحات الحرجة: الكمية، آخر تأكيد، الصلاحية، وأسرع مكان مؤكد — قبل أول خطوة.</p>
+        <p>رادار للأمصال في مصر والسعودية وآسيا وأفريقيا: منشآت مدرجة بمصدر، أقرب مكان على خريطة حقيقية، وبلاغات نقص — دون يقين زائف بالمخزون.</p>
         <div class="hero-actions">
-          <a class="btn btn-emergency" href="#emergency"><svg><use href="#i-activity"/></svg> ابدأ وضع الطوارئ</a>
-          <a class="btn btn-ghost" href="#radar">استكشف الرادار <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-emergency" href="#realFinder"><svg><use href="#i-activity"/></svg> اعثر على أقرب مصل</a>
+          <a class="btn btn-ghost" href="#realMap">افتح الخريطة الحقيقية <svg><use href="#i-arrow"/></svg></a>
         </div>
       </div>
 
@@ -144,12 +145,39 @@
       <a class="scroll-cue" href="#emergency" aria-label="مرر إلى وضع الطوارئ"><span>مرّر</span><i></i></a>
     </section>
 
+    <section class="section chapter real-section" id="realFinder" data-chapter="02 · الحقيقي">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow danger">بيانات حقيقية المصدر</span><h2>أقرب مكان مدرج للمصل — بمصدر وتاريخ</h2><p>مصر 27 محافظة، السعودية 13 منطقة، وكل دول آسيا وأفريقيا. «مدرج/مسجل» لا يعني كمية مؤكدة الآن؛ اتصل قبل التحرك، وفي الطارئ اتصل بالإسعاف فورًا.</p></div><div class="emergency-call-card"><span>مصر / السعودية</span><a href="tel:123">مصر 123</a><a href="tel:997">السعودية 997</a></div></div>
+        <div class="real-shell">
+          <form class="real-form" id="realForm">
+            <label>القارة<select id="realContinent"><option value="all">آسيا وأفريقيا</option><option value="أفريقيا">أفريقيا</option><option value="آسيا">آسيا</option></select></label>
+            <label>الدولة<select id="realCountry"></select></label>
+            <label>المحافظة / المنطقة<select id="realRegion"><option value="all">الكل</option></select></label>
+            <label>نوع المصل<select id="realType"></select></label>
+            <label>بحث مدينة / عنوان / مستشفى<input id="realQuery" type="search" placeholder="مثال: الرياض، المنصورة، معهد ناصر"></label>
+            <div class="real-actions"><button class="btn btn-emergency" type="button" id="locateBtn">حدد موقعي والأقرب</button><button class="btn btn-primary" type="submit">ابحث</button><button class="btn btn-ghost" type="button" id="voiceBtn">بحث صوتي</button></div>
+            <p class="micro-note" id="realStatus" aria-live="polite">جارٍ تحميل البيانات الحقيقية…</p>
+            <div id="countryStatus" class="country-status"></div>
+          </form>
+          <div class="map-wrap"><div id="realMap" class="real-map" aria-label="خريطة OpenStreetMap تفاعلية"></div><div class="map-fallback" id="mapFallback" role="status" hidden><strong>بلاطات الخريطة لم تُحمَّل الآن</strong><span>العلامات الحمراء والنتائج والاتجاهات والروابط تعمل؛ جرّب إعادة التحميل أو افتح الاتجاهات من أي نتيجة.</span></div></div>
+        </div>
+        <div class="real-results" id="realResults" aria-live="polite"></div>
+        <div class="types-head"><h3>أنواع الأمصال والجرعات الحرجة</h3><input id="typeSearch" type="search" placeholder="ابحث في الأنواع…"></div>
+        <div class="type-grid" id="typeGrid"></div>
+        <div class="report-shell" id="shortage">
+          <h3>بلاغ نقص / نفاد / قرب انتهاء</h3><p>البلاغ يظهر فورًا كتنبيه غير مؤكد ما لم ترفق مصدرًا. لا يتحول إلى حقيقة مخزون بلا مراجعة.</p>
+          <form id="shortageForm"><input id="reportFacility" required placeholder="اسم المستشفى"><select id="reportKind"><option value="out">نافد</option><option value="low">نقص</option><option value="expiry">قرب انتهاء</option></select><select id="reportRealType"></select><input id="reportSource" type="url" placeholder="رابط مصدر رسمي/خبر موثق (اختياري)"><input id="reportRealNote" placeholder="ملاحظة قصيرة"><button class="btn btn-emergency" type="submit">أرسل البلاغ</button></form>
+          <div id="shortageList"></div>
+        </div>
+        <div class="sources-box"><h3>المصادر والحدود</h3><p>لا يوجد مصدر عام لحظي شامل لمخزون كل منشأة في آسيا وأفريقيا. نعرض الإدراج الرسمي أو التسجيل أو غياب البيانات كما هو.</p><ul id="sourcesList"></ul></div>
+      </div>
+    </section>
     <section class="section chapter emergency-section" id="emergency" data-chapter="02 · الطوارئ">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="eyebrow danger"><svg><use href="#i-activity"/></svg> وضع الطوارئ</span>
-            <h2>أسرع جرعة مؤكدة، في خطوتين</h2>
+            <h2>محاكاة Demo: أسرع جرعة، في خطوتين</h2>
             <p>اختر الحالة والمدينة. الترشيح يوازن زمن الوصول وحداثة التأكيد والمخزون وموثوقية المنشأة.</p>
           </div>
           <div class="emergency-call-card">
@@ -243,7 +271,7 @@
         <div class="section-head">
           <div>
             <span class="eyebrow"><svg><use href="#i-hospital"/></svg> شبكة المنشآت</span>
-            <h2>المخزون كما هو الآن — في العرض التجريبي</h2>
+            <h2>مخزون Demo منفصل — ليس بيانات حقيقية</h2>
             <p>ابحث وفلتر ورتّب حسب السرعة أو القرب أو حداثة التأكيد. احفظ منشأة أو افتح تفاصيلها واحجز جرعة تجريبية.</p>
           </div>
           <button class="btn btn-ghost" id="resetDemoBtn"><svg><use href="#i-refresh"/></svg> إعادة بيانات Demo</button>
@@ -422,6 +450,8 @@
 
   <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
 
+  <script src="vendor/leaflet.js" defer></script>
+  <script src="real.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

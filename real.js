@@ -13,7 +13,7 @@ async function load(){
 function countryOptions(){
  const cont=$('#realContinent').value;
  const list=DATA.countries.filter(c=>cont==='all'||c.continent===cont);
- $('#realCountry').innerHTML='<option value="all">كل الدول ('+list.length+')</option>'+list.map(c=>`<option value="${esc(c.name)}">${esc(c.name)} — ${esc(c.continent)}</option>`).join('');
+ $('#realCountry').innerHTML='<option value="all">كل الدول ('+list.length+')</option>'+list.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
  if(list.some(c=>c.name==='مصر'))$('#realCountry').value='مصر';
  regionOptions(); countryStatus();
 }
@@ -25,7 +25,7 @@ function regionOptions(){
 }
 function countryStatus(){
  const name=$('#realCountry').value,c=DATA.countries.find(x=>x.name===name);
- $('#countryStatus').innerHTML=c?`<strong>${esc(c.name)}</strong><span>${esc(c.dataStatus)}</span><span>طوارئ: ${c.emergency?`<a href="tel:${esc(c.emergency)}">${esc(c.emergency)}</a>`:'تحقق محليًا'}</span><a target="_blank" rel="noopener" href="${esc(c.sourceUrl)}">WHO / المصدر</a>`:'اختر دولة لعرض حالة بياناتها ورقم طوارئها.';
+ $('#countryStatus').innerHTML=c?`<strong class="cs-name">${esc(c.name)}</strong><p class="cs-note">${esc(c.dataStatus)}</p><div class="cs-row"><span>رقم الطوارئ</span>${c.emergency?`<a href="tel:${esc(c.emergency)}"><bdi dir="ltr">${esc(c.emergency)}</bdi></a>`:'<b>تحقق محليًا</b>'}</div><a class="cs-source" target="_blank" rel="noopener" href="${esc(c.sourceUrl)}">مصدر البيانات <bdi dir="ltr">WHO</bdi></a>`:'<p class="cs-note">اختر دولة لعرض حالة بياناتها ورقم طوارئها.</p>';
 }
 function dist(a,b,c,d){const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function initMap(){
@@ -53,7 +53,26 @@ function card(f){
  const rep=reportFor(f),isSaved=saved().includes(f.id);
  const dirs=`https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lng}${userPos?`&origin=${userPos[0]},${userPos[1]}`:''}`;
  const osm=`https://www.openstreetmap.org/directions?to=${f.lat}%2C${f.lng}`;
- return `<article class="real-card" data-id="${f.id}"><div class="real-card-top"><span class="confidence">ثقة ${esc(f.confidence)}</span><span>${esc(f.country)} · ${esc(f.region)}</span></div><h3>${esc(f.name)}</h3><p>${esc(f.city)} · ${esc(f.status)}</p><p><strong>المخزون:</strong> ${esc(f.stock)}</p>${f.distanceKm!=null?`<p><strong>المسافة:</strong> ${f.distanceKm} كم</p>`:''}${rep?`<p class="shortage-alert">تنبيه: ${esc(rep.status)} — ${esc(rep.kind)} (${new Date(rep.createdAt).toLocaleString('ar-EG')})</p>`:''}<p class="micro-note">المصدر: <a target="_blank" rel="noopener" href="${esc(f.sourceUrl)}">${esc(f.source)}</a> · تحديث ${esc(f.updated)}</p><div class="real-card-actions"><a class="btn btn-primary" target="_blank" rel="noopener" href="${dirs}">اتجاهات Google</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="${osm}">OSM</a>${f.phone?`<a class="btn btn-ghost" href="tel:${esc(f.phone)}">اتصال</a>`:''}<button class="btn btn-ghost" data-save-real="${f.id}">${isSaved?'محفوظة':'حفظ'}</button><button class="btn btn-ghost" data-share="${f.id}">مشاركة</button><button class="btn btn-ghost" data-report="${esc(f.name)}">بلاغ نقص</button></div></article>`;
+ return `<article class="real-card" data-id="${f.id}">
+  <div class="real-card-top"><span class="real-place"><i></i>${esc(f.country)} · ${esc(f.region)}</span><span class="confidence">ثقة <bdi>${esc(f.confidence)}</bdi></span></div>
+  <h3>${esc(f.name)}</h3>
+  <p class="real-city">${esc(f.city)}</p>
+  <dl class="real-facts">
+   <div class="real-fact"><dt>الحالة</dt><dd>${esc(f.status)}</dd></div>
+   <div class="real-fact"><dt>المخزون</dt><dd>${esc(f.stock)}</dd></div>
+   ${f.distanceKm!=null?`<div class="real-fact"><dt>المسافة</dt><dd><bdi>${f.distanceKm}</bdi> كم من موقعك</dd></div>`:''}
+   <div class="real-fact real-source"><dt>المصدر</dt><dd><a target="_blank" rel="noopener" href="${esc(f.sourceUrl)}">${esc(f.source)}</a><small>آخر تحديث للبيانات: <bdi>${esc(f.updated)}</bdi></small></dd></div>
+  </dl>
+  ${rep?`<p class="shortage-alert">تنبيه نقص: ${esc(rep.status)} — ${esc(rep.kind)}<br><small>${new Date(rep.createdAt).toLocaleString('ar-EG')}</small></p>`:''}
+  <div class="real-card-actions">
+   <a class="real-chip real-chip-main" target="_blank" rel="noopener" href="${dirs}">اتجاهات <bdi>Google</bdi></a>
+   <a class="real-chip" target="_blank" rel="noopener" href="${osm}"><bdi>OSM</bdi></a>
+   ${f.phone?`<a class="real-chip" href="tel:${esc(f.phone)}">اتصال</a>`:''}
+   <button class="real-chip" data-save-real="${f.id}">${isSaved?'محفوظة':'حفظ'}</button>
+   <button class="real-chip" data-share="${f.id}">مشاركة</button>
+   <button class="real-chip" data-report="${esc(f.name)}">بلاغ نقص</button>
+  </div>
+ </article>`;
 }
 async function search(nearest=false){
  const country=$('#realCountry').value,region=$('#realRegion').value,type=$('#realType').value,q=$('#realQuery').value.trim();
@@ -72,7 +91,7 @@ function bindCards(){
 }
 function renderTypes(){
  const q=($('#typeSearch').value||'').toLowerCase();
- $('#typeGrid').innerHTML=DATA.types.filter(t=>`${t.name} ${t.category}`.toLowerCase().includes(q)).map(t=>`<article class="type-card"><span>${esc(t.category)}</span><h3>${esc(t.name)}</h3><p>${esc(t.use)}</p><p><strong>يُطلب عادة:</strong> ${esc(t.where)}</p><p class="micro-note">حالة البيانات: لا مخزون عام لحظي موثق لكل دولة.</p>${t.url?`<a target="_blank" rel="noopener" href="${esc(t.url)}">${esc(t.source)}</a>`:''}<button class="btn btn-ghost" data-type-nearest="${t.id}">أقرب منشأة مدرجة</button></article>`).join('');
+ $('#typeGrid').innerHTML=DATA.types.filter(t=>`${t.name} ${t.category}`.toLowerCase().includes(q)).map(t=>`<article class="type-card"><span class="type-cat">${esc(t.category)}</span><h3>${esc(t.name)}</h3><p>${esc(t.use)}</p><p class="type-where"><strong>يُطلب عادة:</strong> ${esc(t.where)}</p><p class="type-note">حالة البيانات: لا مخزون عام لحظي موثق لكل دولة.</p><div class="type-foot">${t.url?`<a class="type-src" target="_blank" rel="noopener" href="${esc(t.url)}">${esc(t.source)}</a>`:'<span></span>'}<button class="real-chip" data-type-nearest="${t.id}">أقرب منشأة</button></div></article>`).join('');
  document.querySelectorAll('[data-type-nearest]').forEach(b=>b.onclick=()=>{$('#realType').value=b.dataset.typeNearest;search(true);document.querySelector('#realFinder').scrollIntoView({behavior:'smooth'})});
 }
 function renderReports(){
@@ -81,7 +100,7 @@ function renderReports(){
 function init(){
  $('#realType').innerHTML='<option value="all">كل الأنواع</option>'+DATA.types.map(t=>`<option value="${t.id}">${esc(t.name)} (${esc(t.category)})</option>`).join('');
  $('#reportRealType').innerHTML=DATA.types.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
- $('#sourcesList').innerHTML=DATA.sources.map(s=>`<li><a target="_blank" rel="noopener" href="${esc(s.url)}">${esc(s.name)}</a> — ${esc(s.date)}</li>`).join('');
+ $('#sourcesList').innerHTML=DATA.sources.map(s=>`<li><a target="_blank" rel="noopener" href="${esc(s.url)}">${esc(s.name)}</a> <bdi>${esc(s.date)}</bdi></li>`).join('');
  countryOptions();initMap();const hs=document.querySelector('#heroStats');if(hs)hs.innerHTML=`<div><dt>${DATA.countries.length}</dt><dd>دولة آسيا وأفريقيا</dd></div><div><dt>${DATA.facilities.length}</dt><dd>منشأة مدرجة/رئيسية</dd></div><div><dt>27+13</dt><dd>محافظة مصرية ومنطقة سعودية</dd></div>`;renderTypes();renderReports();search();
  $('#realContinent').onchange=()=>{countryOptions();search()};
  $('#realCountry').onchange=()=>{regionOptions();countryStatus();const c=DATA.countries.find(x=>x.name===$('#realCountry').value);if(map&&c)map.setView([c.lat,c.lng],c.name==='مصر'||c.name==='السعودية'?6:5);search()};

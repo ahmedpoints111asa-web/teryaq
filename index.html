@@ -146,29 +146,76 @@
     </section>
 
     <section class="section chapter real-section" id="realFinder" data-chapter="02 · الحقيقي">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow danger">بيانات حقيقية المصدر</span><h2>أقرب مكان مدرج للمصل — بمصدر وتاريخ</h2><p>مصر 27 محافظة، السعودية 13 منطقة، وكل دول آسيا وأفريقيا. «مدرج/مسجل» لا يعني كمية مؤكدة الآن؛ اتصل قبل التحرك، وفي الطارئ اتصل بالإسعاف فورًا.</p></div><div class="emergency-call-card"><span>مصر / السعودية</span><a href="tel:123">مصر 123</a><a href="tel:997">السعودية 997</a></div></div>
+      <div class="container real-container">
+        <div class="real-head">
+          <div class="real-head-copy">
+            <span class="real-kicker"><i></i> بيانات حقيقية المصدر</span>
+            <h2>أقرب مكان مدرج للمصل</h2>
+            <p>مصر <bdi>27</bdi> محافظة، السعودية <bdi>13</bdi> منطقة، وكل دول آسيا وأفريقيا. «مدرج / مسجّل» لا يعني كمية مؤكدة الآن — اتصل قبل التحرك، وفي الطارئ اتصل بالإسعاف فورًا.</p>
+          </div>
+          <div class="real-emergency" aria-label="أرقام طوارئ">
+            <span>طوارئ</span>
+            <a href="tel:123"><small>مصر</small><bdi dir="ltr">123</bdi></a>
+            <a href="tel:997"><small>السعودية</small><bdi dir="ltr">997</bdi></a>
+          </div>
+        </div>
+
         <div class="real-shell">
-          <form class="real-form" id="realForm">
-            <label>القارة<select id="realContinent"><option value="all">آسيا وأفريقيا</option><option value="أفريقيا">أفريقيا</option><option value="آسيا">آسيا</option></select></label>
-            <label>الدولة<select id="realCountry"></select></label>
-            <label>المحافظة / المنطقة<select id="realRegion"><option value="all">الكل</option></select></label>
-            <label>نوع المصل<select id="realType"></select></label>
-            <label>بحث مدينة / عنوان / مستشفى<input id="realQuery" type="search" placeholder="مثال: الرياض، المنصورة، معهد ناصر"></label>
-            <div class="real-actions"><button class="btn btn-emergency" type="button" id="locateBtn">حدد موقعي والأقرب</button><button class="btn btn-primary" type="submit">ابحث</button><button class="btn btn-ghost" type="button" id="voiceBtn">بحث صوتي</button></div>
-            <p class="micro-note" id="realStatus" aria-live="polite">جارٍ تحميل البيانات الحقيقية…</p>
+          <form class="real-form" id="realForm" aria-label="فلاتر البحث عن المصل">
+            <div class="real-form-head">
+              <strong>ابحث عن المصل</strong>
+              <small>اختر الدولة والنوع، أو حدّد موقعك.</small>
+            </div>
+            <div class="real-field-row">
+              <label class="real-field"><span>القارة</span><select id="realContinent"><option value="all">آسيا وأفريقيا</option><option value="أفريقيا">أفريقيا</option><option value="آسيا">آسيا</option></select></label>
+              <label class="real-field"><span>الدولة</span><select id="realCountry"></select></label>
+            </div>
+            <label class="real-field"><span>المحافظة / المنطقة</span><select id="realRegion"><option value="all">الكل</option></select></label>
+            <label class="real-field"><span>نوع المصل</span><select id="realType"></select></label>
+            <label class="real-field"><span>مدينة / عنوان / مستشفى</span><input id="realQuery" type="search" placeholder="مثال: الرياض، المنصورة، معهد ناصر"></label>
+            <div class="real-actions">
+              <button class="real-btn real-btn-locate" type="button" id="locateBtn">حدّد موقعي والأقرب</button>
+              <button class="real-btn real-btn-search" type="submit">ابحث</button>
+              <button class="real-btn real-btn-quiet" type="button" id="voiceBtn">بحث صوتي</button>
+            </div>
+            <p class="real-status" id="realStatus" aria-live="polite">جارٍ تحميل البيانات الحقيقية…</p>
             <div id="countryStatus" class="country-status"></div>
           </form>
-          <div class="map-wrap"><div id="realMap" class="real-map" aria-label="خريطة OpenStreetMap تفاعلية"></div><div class="map-fallback" id="mapFallback" role="status" hidden><strong>بلاطات الخريطة لم تُحمَّل الآن</strong><span>العلامات الحمراء والنتائج والاتجاهات والروابط تعمل؛ جرّب إعادة التحميل أو افتح الاتجاهات من أي نتيجة.</span></div></div>
+
+          <div class="map-column">
+            <div class="map-toolbar">
+              <div><strong>خريطة المنشآت</strong><small>اضغط على الخريطة لتحديد نقطة والبحث حولها</small></div>
+              <span class="map-live"><i></i> OpenStreetMap</span>
+            </div>
+            <div class="map-wrap">
+              <div id="realMap" class="real-map" aria-label="خريطة OpenStreetMap تفاعلية"></div>
+              <div class="map-fallback" id="mapFallback" role="status" hidden><strong>بلاطات الخريطة لم تُحمَّل الآن</strong><span>العلامات والنتائج والاتجاهات تعمل؛ جرّب إعادة التحميل أو افتح الاتجاهات من أي نتيجة.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="real-results-head">
+          <h3>النتائج</h3>
+          <p>مرتبة حسب اختيارك أو قربها من موقعك. الحالة والمصدر ظاهرين في كل بطاقة.</p>
         </div>
         <div class="real-results" id="realResults" aria-live="polite"></div>
-        <div class="types-head"><h3>أنواع الأمصال والجرعات الحرجة</h3><input id="typeSearch" type="search" placeholder="ابحث في الأنواع…"></div>
+
+        <div class="types-head"><div><h3>أنواع الأمصال والجرعات الحرجة</h3><p>تصنيف واضح بين المصل المضاد للسم ومضاد السم واللقاح والغلوبيولين المناعي.</p></div><input id="typeSearch" type="search" placeholder="ابحث في الأنواع…" aria-label="بحث في أنواع الأمصال"></div>
         <div class="type-grid" id="typeGrid"></div>
+
         <div class="report-shell" id="shortage">
-          <h3>بلاغ نقص / نفاد / قرب انتهاء</h3><p>البلاغ يظهر فورًا كتنبيه غير مؤكد ما لم ترفق مصدرًا. لا يتحول إلى حقيقة مخزون بلا مراجعة.</p>
-          <form id="shortageForm"><input id="reportFacility" required placeholder="اسم المستشفى"><select id="reportKind"><option value="out">نافد</option><option value="low">نقص</option><option value="expiry">قرب انتهاء</option></select><select id="reportRealType"></select><input id="reportSource" type="url" placeholder="رابط مصدر رسمي/خبر موثق (اختياري)"><input id="reportRealNote" placeholder="ملاحظة قصيرة"><button class="btn btn-emergency" type="submit">أرسل البلاغ</button></form>
+          <div class="report-copy"><h3>بلاغ نقص / نفاد / قرب انتهاء</h3><p>البلاغ يظهر فورًا كتنبيه غير مؤكد ما لم ترفق مصدرًا. لا يتحول إلى حقيقة مخزون بلا مراجعة.</p></div>
+          <form id="shortageForm">
+            <label class="real-field"><span>المستشفى</span><input id="reportFacility" required placeholder="اسم المستشفى"></label>
+            <label class="real-field"><span>الحالة</span><select id="reportKind"><option value="out">نافد</option><option value="low">نقص</option><option value="expiry">قرب انتهاء</option></select></label>
+            <label class="real-field"><span>نوع المصل</span><select id="reportRealType"></select></label>
+            <label class="real-field"><span>رابط مصدر (اختياري)</span><input id="reportSource" type="url" dir="ltr" placeholder="https://…"></label>
+            <label class="real-field"><span>ملاحظة</span><input id="reportRealNote" placeholder="ملاحظة قصيرة"></label>
+            <button class="real-btn real-btn-report" type="submit">أرسل البلاغ</button>
+          </form>
           <div id="shortageList"></div>
         </div>
+
         <div class="sources-box"><h3>المصادر والحدود</h3><p>لا يوجد مصدر عام لحظي شامل لمخزون كل منشأة في آسيا وأفريقيا. نعرض الإدراج الرسمي أو التسجيل أو غياب البيانات كما هو.</p><ul id="sourcesList"></ul></div>
       </div>
     </section>

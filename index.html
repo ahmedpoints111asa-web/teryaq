@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071014">
+  <meta name="description" content="ترياق — رادار تجريبي لمخزون الأمصال واللقاحات الحرجة وتأكيد التوفر قبل التحرك.">
+  <title>ترياق | رادار مخزون الطوارئ الحي</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%232dd4bf' d='M32 4C32 4 12 27 12 41a20 20 0 0 0 40 0C52 27 32 4 32 4Z'/%3E%3Cpath fill='none' stroke='%23071014' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' d='M18 40h9l4-9 6 15 4-6h5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 64 64"><path d="M32 4C32 4 12 27 12 41a20 20 0 0 0 40 0C52 27 32 4 32 4Z"/><path class="logo-pulse" d="M18 40h9l4-9 6 15 4-6h5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.5v5c0 4.6 2.8 8.4 7 10.5 4.2-2.1 7-5.9 7-10.5v-5z"/><path d="m9 12 2 2 4-4.5"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M3 21h18M12 7v6M9 10h6M9 21v-4h6v4"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 3h4M10 3v6l-5.5 9A2.4 2.4 0 0 0 6.6 21h10.8a2.4 2.4 0 0 0 2.1-3L14 9V3"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 4.5 9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z"/><path d="m7 8 9 9"/></symbol>
+    <symbol id="i-syringe" viewBox="0 0 24 24"><path d="m14 4 6 6M17 3l4 4M15 7l2 2-8.5 8.5H5v-3.5zM5 15l-2 6 6-2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5m0 3.2v.3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 12 18 6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.5 7.5V19l-3 1.5v-8z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+      <a class="brand" href="#top" aria-label="ترياق — الرئيسية">
+        <span class="brand-mark"><svg><use href="#i-logo"/></svg></span>
+        <span class="brand-text"><strong>ترياق</strong><small>رادار مخزون الطوارئ</small></span>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#emergency">وضع الطوارئ</a>
+        <a href="#facilities">المنشآت</a>
+        <a href="#dashboard">لوحة المنشأة</a>
+        <a href="#alerts">التنبيهات</a>
+      </nav>
+      <div class="search-wrap" role="search">
+        <svg class="search-icon"><use href="#i-search"/></svg>
+        <input id="globalSearch" type="search" autocomplete="off" placeholder="ابحث عن مصل، منشأة، مدينة…" aria-label="بحث شامل" aria-expanded="false" aria-controls="searchSuggestions">
+        <kbd>Ctrl K</kbd>
+        <div class="suggestions" id="searchSuggestions" role="listbox" hidden></div>
+      </div>
+      <span class="demo-pill">بيانات Demo</span>
+      <button class="icon-btn" id="savedBtn" aria-label="المنشآت المحفوظة"><svg><use href="#i-bookmark"/></svg><span class="badge" id="savedBadge" hidden>0</span></button>
+      <button class="icon-btn" id="notifBtn" aria-label="الإشعارات" aria-expanded="false"><svg><use href="#i-bell"/></svg><span class="badge" id="notifBadge">3</span></button>
+      <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والداكن"><svg><use id="themeIcon" href="#i-sun"/></svg></button>
+      <a class="emergency-top" href="#emergency"><svg><use href="#i-activity"/></svg><span>طوارئ</span></a>
+    </div>
+    <div class="notif-panel" id="notifPanel" hidden>
+      <div class="panel-head"><strong>الإشعارات</strong><button class="text-btn" id="markReadBtn">تعليم الكل كمقروء</button></div>
+      <div id="notifList"></div>
+    </div>
+  </header>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand"><span class="brand-mark"><svg><use href="#i-logo"/></svg></span><span class="brand-text"><strong>ترياق</strong><small>رادار مخزون الطوارئ</small></span></span>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="إغلاق القائمة"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <nav aria-label="قائمة الهاتف">
+      <a href="#emergency"><svg><use href="#i-activity"/></svg>وضع الطوارئ</a>
+      <a href="#facilities"><svg><use href="#i-hospital"/></svg>المنشآت والمخزون</a>
+      <a href="#dashboard"><svg><use href="#i-grid"/></svg>لوحة المنشأة</a>
+      <a href="#alerts"><svg><use href="#i-bell"/></svg>التنبيهات والتذكيرات</a>
+      <a href="#coverage"><svg><use href="#i-radar"/></svg>التغطية وحداثة البيانات</a>
+    </nav>
+    <div class="drawer-note">
+      <svg><use href="#i-alert"/></svg>
+      <p><strong>نسخة عرض تجريبية.</strong> الأرقام والمنشآت للتوضيح فقط، وليست مخزونًا حقيقيًا.</p>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main id="main">
+    <section class="safety-strip" aria-label="تنبيه سلامة">
+      <div class="container safety-inner">
+        <span class="safety-icon"><svg><use href="#i-alert"/></svg></span>
+        <p><strong>تنبيه سلامة:</strong> هذه نسخة Demo ببيانات تجريبية. في الطوارئ الحقيقية اتصل بالإسعاف أو الخط الساخن فورًا ولا تعتمد على بيانات العرض.</p>
+        <a href="tel:123" class="safety-call"><svg><use href="#i-phone"/></svg> الإسعاف 123</a>
+      </div>
+    </section>
+
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="live-dot"></span> مخزون مؤكد · قبل ما تتحرك</span>
+          <h1>الجرعة موجودة؟<br><span>اعرف قبل ما تروح.</span></h1>
+          <p>ترياق يربط المستشفيات ومراكز السموم والصيدليات في رادار واحد للأمصال واللقاحات الحرجة: مخزون فعلي، آخر تأكيد، صلاحية، وأسرع مكان مؤكد — مع حجز جرعة تجريبي قبل الوصول.</p>
+          <div class="hero-actions">
+            <a class="btn btn-emergency" href="#emergency"><svg><use href="#i-activity"/></svg> ابدأ وضع الطوارئ</a>
+            <a class="btn btn-ghost" href="#facilities">استكشف الرادار <svg><use href="#i-arrow"/></svg></a>
+          </div>
+          <dl class="hero-stats" id="heroStats"></dl>
+        </div>
+        <div class="radar-card" aria-label="خريطة رادار توضيحية تفاعلية">
+          <div class="radar-head">
+            <div><strong>رادار التغطية</strong><small>خريطة توضيحية للعرض — ليست مواقع دقيقة</small></div>
+            <span class="radar-live"><span class="live-dot"></span> تحديث تجريبي</span>
+          </div>
+          <div class="radar-map" id="radarMap">
+            <svg class="radar-svg" viewBox="0 0 640 430" role="img" aria-label="نقاط منشآت تجريبية على شبكة رادار">
+              <defs>
+                <radialGradient id="radarGlow" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#2dd4bf" stop-opacity=".22"/>
+                  <stop offset="65%" stop-color="#2dd4bf" stop-opacity=".05"/>
+                  <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+                </radialGradient>
+                <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M40 0H0v40" fill="none" stroke="currentColor" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="640" height="430" fill="url(#mapGrid)" class="map-grid"/>
+              <circle cx="320" cy="215" r="190" fill="url(#radarGlow)"/>
+              <g class="radar-rings" fill="none">
+                <circle cx="320" cy="215" r="62"/><circle cx="320" cy="215" r="118"/><circle cx="320" cy="215" r="174"/>
+                <path d="M320 25v380M130 215h380M186 81l268 268M454 81 186 349"/>
+              </g>
+              <path class="route-line" d="M320 215 C390 170 430 150 492 118"/>
+              <path class="route-line route-alt" d="M320 215 C260 255 205 285 132 322"/>
+              <g class="you-marker"><circle cx="320" cy="215" r="22"/><circle cx="320" cy="215" r="6"/></g>
+              <text x="320" y="252" text-anchor="middle" class="map-label">موقعك التجريبي</text>
+              <text x="505" y="82" text-anchor="middle" class="map-label">القاهرة</text>
+              <text x="178" y="82" text-anchor="middle" class="map-label">الجيزة</text>
+              <text x="105" y="145" text-anchor="middle" class="map-label">الإسكندرية</text>
+              <text x="500" y="322" text-anchor="middle" class="map-label">الدلتا</text>
+              <text x="225" y="410" text-anchor="middle" class="map-label">أسيوط</text>
+              <g id="radarPoints"></g>
+            </svg>
+            <div class="radar-tooltip" id="radarTooltip" hidden></div>
+          </div>
+          <div class="radar-legend">
+            <span><i class="dot ok"></i> متوفر مؤكد</span>
+            <span><i class="dot low"></i> مخزون منخفض</span>
+            <span><i class="dot out"></i> نافد / قديم</span>
+            <span class="legend-note">اضغط أي نقطة للتفاصيل</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section emergency-section" id="emergency">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow danger"><svg><use href="#i-activity"/></svg> وضع الطوارئ</span>
+            <h2>أسرع جرعة مؤكدة، في خطوتين</h2>
+            <p>اختر الحالة والمدينة. الترشيح يوازن زمن الوصول وحداثة التأكيد والمخزون وموثوقية المنشأة.</p>
+          </div>
+          <div class="emergency-call-card">
+            <span>حالة حقيقية خطيرة؟</span>
+            <a href="tel:123"><svg><use href="#i-phone"/></svg> اتصل بالإسعاف 123</a>
+          </div>
+        </div>
+        <div class="emergency-shell">
+          <div class="emergency-form">
+            <fieldset>
+              <legend>١ · ما الحالة؟</legend>
+              <div class="case-grid" id="caseGrid"></div>
+            </fieldset>
+            <div class="form-row">
+              <label>٢ · المدينة
+                <select id="emergencyCity"></select>
+              </label>
+              <label>أقصى زمن وصول
+                <select id="emergencyMaxTime">
+                  <option value="999">بدون حد</option>
+                  <option value="20">حتى 20 دقيقة</option>
+                  <option value="35" selected>حتى 35 دقيقة</option>
+                  <option value="60">حتى 60 دقيقة</option>
+                </select>
+              </label>
+            </div>
+            <button class="btn btn-emergency btn-wide" id="findEmergencyBtn"><svg><use href="#i-radar"/></svg> رشّح أسرع مكان مؤكد</button>
+            <p class="micro-note">الترشيح تجريبي داخل بيانات العرض. لا يؤجل الاتصال بالطوارئ أو التوجه لأقرب مستشفى في حالة حقيقية.</p>
+          </div>
+          <div class="emergency-result" id="emergencyResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="facilities">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><svg><use href="#i-hospital"/></svg> شبكة المنشآت</span>
+            <h2>المخزون كما هو الآن — في العرض التجريبي</h2>
+            <p>ابحث وفلتر ورتّب حسب السرعة أو القرب أو حداثة التأكيد. احفظ منشأة أو افتح تفاصيلها واحجز جرعة تجريبية.</p>
+          </div>
+          <button class="btn btn-ghost" id="resetDemoBtn"><svg><use href="#i-refresh"/></svg> إعادة بيانات Demo</button>
+        </div>
+
+        <div class="filter-shell" aria-label="فلاتر المنشآت">
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="نوع الجرعة"></div>
+          <div class="filter-grid">
+            <label>المدينة<select id="filterCity"></select></label>
+            <label>نوع المنشأة<select id="filterType"></select></label>
+            <label>التوفر
+              <select id="filterAvailability">
+                <option value="all">الكل</option>
+                <option value="available">متوفر</option>
+                <option value="low">منخفض</option>
+                <option value="out">نافد</option>
+              </select>
+            </label>
+            <label>حداثة التأكيد
+              <select id="filterFreshness">
+                <option value="all">الكل</option>
+                <option value="15">آخر 15 دقيقة</option>
+                <option value="60">آخر ساعة</option>
+                <option value="240">آخر 4 ساعات</option>
+              </select>
+            </label>
+            <label>الترتيب
+              <select id="filterSort">
+                <option value="fastest">الأسرع وصولًا</option>
+                <option value="nearest">الأقرب مسافة</option>
+                <option value="freshest">الأحدث تأكيدًا</option>
+                <option value="stock">الأعلى مخزونًا</option>
+              </select>
+            </label>
+            <label class="toggle-label"><span>المحفوظة فقط</span><button class="switch" id="savedOnlyToggle" role="switch" aria-checked="false" aria-label="عرض المحفوظة فقط"><span></span></button></label>
+          </div>
+          <div class="filter-meta"><span id="resultCount"></span><button class="text-btn" id="clearFiltersBtn">مسح الفلاتر</button></div>
+        </div>
+
+        <div class="facility-grid" id="facilityGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-icon"><svg><use href="#i-search"/></svg></span>
+          <h3>لا توجد منشأة مطابقة</h3>
+          <p>جرّب توسيع المدينة أو زمن التأكيد، أو امسح الفلاتر لعرض شبكة العرض كاملة.</p>
+          <button class="btn btn-primary" id="emptyResetBtn">عرض كل المنشآت</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dashboard-section" id="dashboard">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><svg><use href="#i-grid"/></svg> لوحة المنشأة</span>
+            <h2>تأكيد المخزون بضغطة، لا بمكالمة</h2>
+            <p>جرّب دور المنشأة: عدّل الكميات، أكّد الآن، أو أبلغ عن نقص وقرب انتهاء. كل تغيير ينعكس فورًا على الرادار ويُحفظ محليًا.</p>
+          </div>
+          <label class="dashboard-select">المنشأة
+            <select id="dashboardFacility"></select>
+          </label>
+        </div>
+        <div class="dashboard-grid">
+          <div class="panel inventory-panel">
+            <div class="panel-title">
+              <div><h3 id="dashboardTitle">مخزون المنشأة</h3><p id="dashboardMeta"></p></div>
+              <button class="btn btn-primary" id="confirmNowBtn"><svg><use href="#i-check"/></svg> تأكيد الآن</button>
+            </div>
+            <div id="inventoryEditor"></div>
+          </div>
+          <div class="panel report-panel">
+            <h3>بلاغ سريع</h3>
+            <p>يظهر البلاغ في التنبيهات ويرفع أولوية إعادة الإمداد داخل العرض.</p>
+            <label>نوع البلاغ
+              <select id="reportType">
+                <option value="shortage">نقص حاد / قرب نفاد</option>
+                <option value="expiry">قرب انتهاء صلاحية</option>
+                <option value="transfer">طلب نقل من منشأة مجاورة</option>
+              </select>
+            </label>
+            <label>الجرعة
+              <select id="reportProduct"></select>
+            </label>
+            <label>ملاحظة قصيرة
+              <textarea id="reportNote" rows="3" maxlength="140" placeholder="مثال: تبقى جرعتان ونحتاج إعادة إمداد اليوم"></textarea>
+            </label>
+            <button class="btn btn-ghost btn-wide" id="submitReportBtn"><svg><use href="#i-bell"/></svg> إرسال البلاغ التجريبي</button>
+            <div class="activity-log">
+              <h4>آخر نشاط</h4>
+              <ul id="activityLog"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="alerts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><svg><use href="#i-bell"/></svg> التنبيهات والمتابعة</span>
+            <h2>النقص قبل ما يبقى أزمة</h2>
+            <p>تنبيهات مخزون وصلاحية مولّدة من بيانات العرض، مع مخطط تذكير بجرعات لقاح السعار.</p>
+          </div>
+        </div>
+        <div class="alerts-grid">
+          <div class="panel">
+            <div class="panel-title"><h3>تنبيهات الشبكة</h3><span class="count-chip" id="alertCount"></span></div>
+            <div id="alertsList" class="alerts-list"></div>
+          </div>
+          <div class="panel rabies-panel">
+            <div class="panel-title"><div><h3>تذكير جرعات السعار</h3><p>مخطط توضيحي — التزم دائمًا بتعليمات الطبيب والمنشأة.</p></div><svg class="panel-icon"><use href="#i-calendar"/></svg></div>
+            <label>تاريخ أول جرعة
+              <input type="date" id="rabiesStart">
+            </label>
+            <button class="btn btn-primary btn-wide" id="planRabiesBtn">إنشاء خطة تذكير تجريبية</button>
+            <ol class="dose-plan" id="dosePlan"></ol>
+          </div>
+          <div class="panel reservations-panel">
+            <div class="panel-title"><h3>حجوزاتي التجريبية</h3><span class="count-chip" id="reservationCount">0</span></div>
+            <div id="reservationsList" class="reservations-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section coverage-section" id="coverage">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><svg><use href="#i-radar"/></svg> التغطية وحداثة البيانات</span>
+            <h2>شبكة تثق فيها لأنها تقول متى أكّدت</h2>
+            <p>مؤشرات لحظية من بيانات Demo الحالية، تتغير مع تحديثات لوحة المنشأة.</p>
+          </div>
+        </div>
+        <div class="coverage-grid" id="coverageGrid"></div>
+        <div class="how-grid">
+          <article><span>01</span><h3>المنشأة تؤكد</h3><p>المخزون والصلاحية يتحدثان من لوحة بسيطة أو زر تأكيد سريع.</p></article>
+          <article><span>02</span><h3>الرادار يرشّح</h3><p>الترتيب يوازن الوصول والحداثة والكمية والموثوقية، لا القرب فقط.</p></article>
+          <article><span>03</span><h3>الجرعة تُحتجز</h3><p>حجز مؤقت برقم مرجعي يقلل الرحلات الفارغة وازدواج التوجه.</p></article>
+          <article><span>04</span><h3>النقص يُنقل</h3><p>البلاغات تفتح مسار نقل بين المنشآت قبل نفاد المخزون الحرج.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="#top"><span class="brand-mark"><svg><use href="#i-logo"/></svg></span><span class="brand-text"><strong>ترياق</strong><small>TERYAQ</small></span></a>
+        <p>رادار مخزون طوارئ حي للأمصال واللقاحات الحرجة. نسخة عرض تجريبية ببيانات غير حقيقية.</p>
+      </div>
+      <nav aria-label="روابط التذييل">
+        <a href="#emergency">وضع الطوارئ</a><a href="#facilities">المنشآت</a><a href="#dashboard">لوحة المنشأة</a><a href="#alerts">التنبيهات</a>
+      </nav>
+      <div class="footer-safety">
+        <strong>في طارئ حقيقي</strong>
+        <p>اتصل بالإسعاف 123 أو الخط الساخن 137، وتوجه لأقرب مستشفى. لا تنتظر تأكيد تطبيق.</p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="تنقل الهاتف">
+    <a href="#top"><svg><use href="#i-home"/></svg><span>الرئيسية</span></a>
+    <a href="#emergency" class="bottom-emergency"><svg><use href="#i-activity"/></svg><span>طوارئ</span></a>
+    <a href="#facilities"><svg><use href="#i-hospital"/></svg><span>المنشآت</span></a>
+    <a href="#dashboard"><svg><use href="#i-grid"/></svg><span>اللوحة</span></a>
+    <a href="#alerts"><svg><use href="#i-bell"/></svg><span>تنبيهات</span></a>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-btn modal-close" id="modalCloseBtn" aria-label="إغلاق التفاصيل"><svg><use href="#i-x"/></svg></button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"description":"Teryaq — Arabic demo radar for critical antivenom and vaccine stock","engines":{"node":">=18"},"name":"teryaq","private":true,"scripts":{"check":"node --check server.js && node --check app.js","start":"node server.js"},"version":"1.0.0"}
